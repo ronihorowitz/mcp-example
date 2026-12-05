@@ -7,5 +7,6 @@ This repository contains a LangGraph chatbot for an agents course whose tools co
 - Use LangChain's MCP connector, `from langchain.mcp import MCPAdapter` (installed with `langchain[mcp]`), not the archived `langchain-mcp-adapters` package.
 - Read `OPENAI_API_KEY` and `TAVILY_API_KEY` from Colab secrets. Never print or commit keys, and never print the Tavily server URL (it contains the key). The repository is public.
 - Keep the structure of the course's Gradio chatbot: an explicit `StateGraph`, an in-memory checkpointer, `gr.ChatInterface`, and `request.session_hash` as the `thread_id`.
+- Launch Gradio with `demo.launch(share=False)`. In Colab, Gradio's default public share link (gradio.live) can make the launch cell hang forever without showing the app; `share=False` shows it through Colab's own connection.
 - Keep `prompts/mcp-search-chatbot.txt` in step with the notebook: when the notebook changes, update the prompt.
 - Always commit completed code changes and push them to the remote GitHub repository.
