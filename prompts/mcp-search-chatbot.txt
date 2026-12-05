@@ -2,11 +2,13 @@ Write a short LangGraph chatbot for students, as a Google Colab notebook, whose 
 - Install langgraph, "langchain[mcp]", langchain-openai and gradio.
 - Read OPENAI_API_KEY and TAVILY_API_KEY from Colab secrets with google.colab.userdata and set them in os.environ.
 - Connect with LangChain's MCP connector: from langchain.mcp import MCPAdapter (not the archived langchain-mcp-adapters package). Server URL: https://mcp.tavily.com/mcp/?tavilyApiKey=<key>. Never print the URL.
-- tools = await MCPAdapter(url).list_tools(). Keep only tavily_search and tavily_extract. Print the names of all the tools the server offers, and the name and description of the two we keep.
+- tools = await MCPAdapter(url).list_tools(). Keep only tavily_search and tavily_extract.
+- Write a function show_tools(tools, max_lines=2) that prints each tool's name and its description, cut to at most two lines. Call it on all the tools the server offers, then print the names of the two we keep.
 - Model: init_chat_model("openai:gpt-6-luna").bind_tools(tools).
 - State: messages with the add_messages reducer.
 - Nodes: chatbot (async; calls the model with a system message plus state["messages"] and returns only the reply) and tools (ToolNode(tools, handle_tool_errors=True)).
 - Graph: START -> chatbot, tools_condition from chatbot, tools -> chatbot. Compile with InMemorySaver. MCP tools are async, so use ainvoke.
+- Draw the graph with Mermaid: display(Image(graph.get_graph().draw_mermaid_png())).
 - System message: a friendly assistant. It includes today's date so "tomorrow" works. Use tavily_search for anything current (weather, forecasts, news, prices), tavily_extract when the user gives a URL, and answer general knowledge questions directly. Mention sources briefly.
 - Add a cell that runs one question ("Will it rain in Tel Aviv tomorrow?") without the interface and pretty-prints every message, so students see the tool call, the tool result and the answer.
 - Gradio: gr.ChatInterface with an async chat(message, history, request). Send only the new message to graph.ainvoke and use request.session_hash as the thread_id.
