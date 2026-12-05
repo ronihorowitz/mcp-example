@@ -24,9 +24,10 @@ Colab secrets (key icon in the left sidebar), with notebook access enabled:
 
 Then run the cells in order.
 
+To open it from GitHub in Colab: **File → Open notebook → GitHub**, tick
+**Include private repos**, choose `ronihorowitz/mcp-example`, then `mcp-search-chatbot.ipynb`.
+
 ## Files
 
-- `mcp-search-chatbot.ipynb`: the notebook (outputs cleared).
-- `scripts/build_notebook.py`: generates the notebook. Edit the cells there, then run
-  `python scripts/build_notebook.py`.
+- `mcp-search-chatbot.ipynb`: the Colab notebook (outputs cleared).
 - `docs/`: the design and the implementation plan.
