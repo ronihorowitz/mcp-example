@@ -11,6 +11,6 @@ Write a short LangGraph chatbot for students, as a Google Colab notebook, whose 
 - Add a cell that runs one question ("Will it rain in Tel Aviv tomorrow?") without the interface and pretty-prints every message, so students see the tool call, the tool result and the answer.
 - Gradio: gr.ChatInterface with an async chat(message, history, request). Send only the new message to graph.ainvoke and use request.session_hash as the thread_id.
 - In each reply, show the tool calls made in this turn as collapsible notes above the answer: gr.ChatMessage with metadata title "🔎 Used <tool name> (MCP)" and the call's arguments as content. No note when no tool was used.
-- Add a title, a short description and examples: a weather forecast, today's AI news, summarizing a web page from its URL, and one question that needs no tools ("What is a cold front?"). Launch with demo.launch().
+- Add a title, a short description and examples: a weather forecast, today's AI news, summarizing a web page from its URL, and one question that needs no tools ("What is a cold front?"). Launch with demo.launch(share=False), so Colab shows the app through its own connection (the default public share link can hang in Colab).
 - Start the notebook with an "Open in Colab" badge linking to mcp-search-chatbot.ipynb in the GitHub repo ronihorowitz/mcp-example.
 - Explain each part in short markdown cells: what MCP gives us, the tool loop in the graph, and the Gradio interface. Keep notebook outputs cleared.
