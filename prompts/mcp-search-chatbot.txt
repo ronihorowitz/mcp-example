@@ -1,0 +1,15 @@
+Write a short LangGraph chatbot for students, as a Google Colab notebook, whose tools come from an external MCP server: Tavily's hosted web-search server. Students only use the MCP server; they do not build one.
+- Install langgraph, "langchain[mcp]", langchain-openai and gradio.
+- Read OPENAI_API_KEY and TAVILY_API_KEY from Colab secrets with google.colab.userdata and set them in os.environ.
+- Connect with LangChain's MCP connector: from langchain.mcp import MCPAdapter (not the archived langchain-mcp-adapters package). Server URL: https://mcp.tavily.com/mcp/?tavilyApiKey=<key>. Never print the URL.
+- tools = await MCPAdapter(url).list_tools(). Keep only tavily_search and tavily_extract. Print the names of all the tools the server offers, and the name and description of the two we keep.
+- Model: init_chat_model("openai:gpt-6-luna").bind_tools(tools).
+- State: messages with the add_messages reducer.
+- Nodes: chatbot (async; calls the model with a system message plus state["messages"] and returns only the reply) and tools (ToolNode(tools, handle_tool_errors=True)).
+- Graph: START -> chatbot, tools_condition from chatbot, tools -> chatbot. Compile with InMemorySaver. MCP tools are async, so use ainvoke.
+- System message: a friendly assistant. It includes today's date so "tomorrow" works. Use tavily_search for anything current (weather, forecasts, news, prices), tavily_extract when the user gives a URL, and answer general knowledge questions directly. Mention sources briefly.
+- Add a cell that runs one question ("Will it rain in Tel Aviv tomorrow?") without the interface and pretty-prints every message, so students see the tool call, the tool result and the answer.
+- Gradio: gr.ChatInterface with an async chat(message, history, request). Send only the new message to graph.ainvoke and use request.session_hash as the thread_id.
+- In each reply, show the tool calls made in this turn as collapsible notes above the answer: gr.ChatMessage with metadata title "🔎 Used <tool name> (MCP)" and the call's arguments as content. No note when no tool was used.
+- Add a title, a short description and examples: a weather forecast, today's AI news, summarizing a web page from its URL, and one question that needs no tools ("What is a cold front?"). Launch with demo.launch().
+- Explain each part in short markdown cells: what MCP gives us, the tool loop in the graph, and the Gradio interface. Keep notebook outputs cleared.
