@@ -31,4 +31,5 @@ enter `ronihorowitz/mcp-example`, then choose `mcp-search-chatbot.ipynb`.
 
 - `mcp-search-chatbot.ipynb`: the Colab notebook (outputs cleared).
 - `prompts/mcp-search-chatbot.txt`: the prompt that builds the notebook.
+- `AGENTS.md`: guidelines for coding agents working on this repository.
 - `docs/`: the design and the implementation plan.
