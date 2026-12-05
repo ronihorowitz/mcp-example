@@ -24,8 +24,8 @@ Colab secrets (key icon in the left sidebar), with notebook access enabled:
 
 Then run the cells in order.
 
-To open it from GitHub in Colab: **File → Open notebook → GitHub**, tick
-**Include private repos**, choose `ronihorowitz/mcp-example`, then `mcp-search-chatbot.ipynb`.
+To open it from GitHub in Colab, use the link at the top, or **File → Open notebook → GitHub**,
+enter `ronihorowitz/mcp-example`, then choose `mcp-search-chatbot.ipynb`.
 
 ## Files
 

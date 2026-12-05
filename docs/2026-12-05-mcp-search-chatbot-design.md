@@ -52,7 +52,7 @@ the tools appear, and the model uses them mid-conversation when it needs fresh f
    "What's in the news about AI today?", "Summarize this page: <url>", and one no-tool
    question ("What is a cold front?").
 6. **Files:** `mcp-search-chatbot.ipynb` (outputs cleared) and a short `README.md` in this
-   folder. Repo: private `ronihorowitz/mcp-example` (private like the other course repos).
+   folder. Repo: public `ronihorowitz/mcp-example`.
 
 ## Left to the builder
 Exact wording of markdown cells and prompt; how the tool note is formatted.
